@@ -1,0 +1,136 @@
+name: Feature
+description: Something a user can see or do that they cannot do today.
+title: "Feature: "
+type: Feature
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A feature changes what a **user** can see or do. An internal command, a clean-up or a refactoring is a **Task**. Something that works wrongly is a **Defect**.
+        Use GitHub for the rest: **sub-issues** for the parts, **blocked by** for what must come first, a **milestone** for the release, **labels** for area and priority.
+        Building starts from this issue, so write it for someone who was not in the conversation.
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User story
+      description: Who needs it, what they want to do, and why it matters to them.
+      value: |
+        As a
+        I want to
+        so that
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: Today
+      description: What the user has to do now, and what it costs them. Say how you know (a request, an observation, a number).
+    validations:
+      required: true
+  - type: textarea
+    id: resolution
+    attributes:
+      label: Resolution
+      description: What the user can do when this is done. The outcome, not the way it is built.
+    validations:
+      required: true
+  - type: textarea
+    id: walkthrough
+    attributes:
+      label: Walkthrough
+      description: Step by step, what the user does and what they see. Include what they see when it is empty and when it fails. Add a picture where it helps.
+      value: |
+        1. The user
+        2. They see
+        3. When there is nothing to show, they see
+        4. When it fails, they see
+    validations:
+      required: true
+  - type: textarea
+    id: documents
+    attributes:
+      label: Documents
+      description: One link per document. Tick it when the document is approved. Write "not needed, because ..." where one is not needed. This issue is not its own design.
+      value: |
+        - [ ] **Design:**
+        - [ ] **Spec:**
+        - [ ] **Flow or state diagram:**
+        - [ ] **Test plan:**
+        - [ ] **Review plan:**
+        - [ ] **Decisions:**
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      value: |
+        **In:**
+        **Out:**
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-tests
+    attributes:
+      label: Acceptance tests
+      description: One box per test, each with its own ID; it is ticked when that test has passed. Cover the normal case, the empty case, a wrong input and a failure. End with the level - unit, integration, end to end, or by a person.
+      value: |
+        - [ ] **T1** normal: given ..., when ..., then ... (level)
+        - [ ] **T2** empty: given ..., when ..., then ... (level)
+        - [ ] **T3** wrong input: given ..., when ..., then ... (level)
+        - [ ] **T4** failure: given ..., when ..., then ... (level)
+    validations:
+      required: true
+  - type: textarea
+    id: live-check
+    attributes:
+      label: Live check
+      description: What a person does in the installed product to see that it works, and what they must see.
+    validations:
+      required: true
+  - type: textarea
+    id: qualities
+    attributes:
+      label: Qualities
+      description: Only what matters here - who may use it, what data it touches, speed, accessibility, what an upgrade or a restart does to it, the way back.
+    validations:
+      required: false
+  - type: textarea
+    id: done-list
+    attributes:
+      label: Done list
+      description: Leave the boxes empty. Each is ticked with a link to its proof.
+      value: |
+        - [ ] Documents approved
+        - [ ] Written
+        - [ ] Every acceptance test passed
+        - [ ] Reviewed, no finding open
+        - [ ] Landed
+        - [ ] Live check done
+        - [ ] The person who asked says it is what they meant
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [Normal, High, Urgent, Low]
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: approver
+    attributes:
+      label: Approved by
+      description: The person who says this is what they meant. Leave it empty until they have.
+    validations:
+      required: false
+  - type: input
+    id: build-type
+    attributes:
+      label: Build type
+      description: Leave as it is. The build service reads this line.
+      value: "CDE-TYPE: feature"
+    validations:
+      required: true

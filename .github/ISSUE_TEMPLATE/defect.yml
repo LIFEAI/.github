@@ -1,0 +1,139 @@
+name: Defect
+description: Something does not do what its design, spec or documentation says.
+title: "Defect: "
+type: Bug
+labels: [needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A defect is a difference between what happens and what was agreed. If nothing was agreed yet, it is a **Feature**.
+        One defect per issue. Use GitHub for the rest: **sub-issues** for other places with the same fault, **labels** for area and severity, and link the change that caused it.
+        Never paste passwords, keys or personal data.
+  - type: textarea
+    id: what-happens
+    attributes:
+      label: What happens
+      description: What you saw, in one or two sentences. Facts first, no cause yet.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: Link the design, spec section or earlier decision that says so.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: From a known start to the failure. Say how often it happens - always, sometimes (how many of how many), or once.
+      value: |
+        1.
+        2.
+        3.
+
+        Happens:
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where and since when
+      value: |
+        | | |
+        |---|---|
+        | Product and version or commit | |
+        | Environment (production, staging, dev, local) | |
+        | First seen | |
+        | Last known good version | |
+        | What changed just before | |
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: The exact message, a screenshot, a link to the log or the run. Long output is a link, not a paste.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Showstopper - it cannot be used, or data is lost or exposed. High - an important function is wrong and there is no way round it. Medium - wrong, with a way round it. Low - cosmetic or rare.
+      options: [Showstopper, High, Medium, Low]
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Who is affected, and the way round it
+      value: |
+        **Affected:**
+        **Way round it:**
+    validations:
+      required: true
+  - type: textarea
+    id: rca
+    attributes:
+      label: Root cause analysis
+      description: Think from the whole system down to the symptom. The person who reports may not know the cause yet - leave those lines open. The repair does not have to wait for it, but the defect is closed only when every box is ticked with its evidence.
+      value: |
+        - [ ] **Timeline:** when it began, what changed, when it was seen
+        - [ ] **The system:** the whole it belongs to, the part that carries the load, and where the symptom shows
+        - [ ] **Why chain:** why did it happen, and why was that so, down to the cause that explains all of it
+          1. Why?
+          2. Why?
+          3. Why?
+        - [ ] **Root cause, and how it was proven:**
+        - [ ] **Against the design:** the design is wrong, the design is missing, or the design was not followed
+        - [ ] **Why it was not caught:** the test, review or check that should have seen it
+        - [ ] **Where else:** everything with the same cause
+        - [ ] **Repair at the cause:** the rule, generator or design to change, not only this one place
+        - [ ] **What the repair does to the rest of the system:**
+        - [ ] **So that it cannot return:** the test or check that is added
+    validations:
+      required: true
+  - type: textarea
+    id: resolution
+    attributes:
+      label: Resolution
+      description: What is true when the cause is removed, here and everywhere else it reaches.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-tests
+    attributes:
+      label: Acceptance tests
+      description: One box per test, each with its own ID; it is ticked when that test has passed. D1 is the defect itself - it must fail before the repair and pass after it. Add what the repair could break. End with the level - unit, integration, end to end, or by a person.
+      value: |
+        - [ ] **D1** the defect, fails before the repair: given ..., when ..., then ... (level)
+        - [ ] **D2** still works: given ..., when ..., then ... (level)
+        - [ ] **D3** the same fault elsewhere: given ..., when ..., then ... (level)
+    validations:
+      required: true
+  - type: textarea
+    id: live-check
+    attributes:
+      label: Live check
+      description: What a person does in the installed product to see that the defect is gone, and what they must see.
+    validations:
+      required: true
+  - type: textarea
+    id: done-list
+    attributes:
+      label: Done list
+      description: Leave the boxes empty. Each is ticked with a link to its proof.
+      value: |
+        - [ ] Reproduced
+        - [ ] Repaired
+        - [ ] D1 seen failing before and passing after
+        - [ ] Every other acceptance test passed
+        - [ ] Reviewed, no finding open
+        - [ ] Landed
+        - [ ] Live check done
+        - [ ] Root cause analysis complete and reviewed
+    validations:
+      required: true
